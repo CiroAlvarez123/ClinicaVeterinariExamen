@@ -2,7 +2,7 @@ package com.cesur.ciro;
 
 import com.cesur.ciro.service.FicheroService;
 import com.cesur.ciro.service.JDBCService;
-
+import java.math.BigDecimal;
 import java.io.IOException;
 import java.sql.SQLException;
 import java.util.List;
@@ -66,6 +66,19 @@ public class Main {
 
         System.out.println(
                 "H3 Segunda importacion: " + segundaImportacion
+        );
+
+        // H4 registrarVisita
+
+        jdbcService.registrarVisita(
+                2,
+                "2026-12-11",
+                "Vacunacion",
+                new BigDecimal("45.00")
+        );
+
+        System.out.println(
+                "H4: Visita registrada correctamente"
         );
     }
 }

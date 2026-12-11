@@ -8,6 +8,11 @@ import java.sql.ResultSet;
 import java.sql.Date;
 import java.sql.Types;
 import java.util.List;
+import com.cesur.ciro.data.VisitaDAO;
+import java.math.BigDecimal;
+import java.sql.Date;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
 
 public class JDBCService {
 
@@ -95,6 +100,69 @@ public class JDBCService {
         }
 
         return insertadas;
+    }
+
+    // H4 registrarVisita
+    public void registrarVisita(
+            int mascotaId,
+            String fecha,
+            String motivo,
+            BigDecimal importe
+    ) throws SQLException {
+
+        VisitaDAO visitaDAO = new VisitaDAO();
+
+        Date fechaSql = Date.valueOf(fecha);
+
+        try (Connection con = conectar()) {
+
+            con.setAutoCommit(false);
+
+            try {
+
+                String sql = """
+                    SELECT id FROM mascota
+                    WHERE id = ?
+                    """;
+
+                try (PreparedStatement ps =
+                             con.prepareStatement(sql)) {
+
+                    ps.setInt(1, mascotaId);
+
+                    try (ResultSet rs = ps.executeQuery()) {
+
+                        if (!rs.next()) {
+                            throw new SQLException(
+                                    "La mascota no existe"
+                            );
+                        }
+                    }
+                }
+
+                visitaDAO.insertarVisita(
+                        con,
+                        mascotaId,
+                        fechaSql,
+                        motivo,
+                        importe
+                );
+
+                visitaDAO.actualizarUltimaVisita(
+                        con,
+                        mascotaId,
+                        fechaSql
+                );
+
+                con.commit();
+
+            } catch (SQLException e) {
+
+                con.rollback();
+
+                throw e;
+            }
+        }
     }
 
 }
