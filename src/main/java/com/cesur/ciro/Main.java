@@ -300,9 +300,31 @@ public class Main {
             );
         }
 
-        hibernateService.cerrar();
+        // H9 visitasCaras
+        System.out.println("H9: Visitas superiores a 30 euros");
 
+        List<Visita> visitasCaras =
+                hibernateService.visitasCaras(
+                        new BigDecimal("30.00")
+                );
 
+        for (Visita visita : visitasCaras) {
+
+            System.out.println(
+                    visita.getFecha()
+                            + " - " + visita.getMotivo()
+                            + " - " + visita.getImporte() + " euros"
+                            + " - Mascota: "
+                            + visita.getMascota().getNombre()
+                            + " - Dueno: "
+                            + visita.getMascota().getNombreDueno()
+            );
+        }
+
+        System.out.println(
+                "Total visitas encontradas: "
+                        + visitasCaras.size()
+        );
 
         hibernateService.cerrar();
     }

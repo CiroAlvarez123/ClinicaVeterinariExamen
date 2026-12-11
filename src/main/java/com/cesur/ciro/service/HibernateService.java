@@ -6,6 +6,8 @@ import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
 import org.hibernate.cfg.Configuration;
 import com.cesur.ciro.models.Visita;
+
+import java.math.BigDecimal;
 import java.util.List;
 
 public class HibernateService {
@@ -123,6 +125,42 @@ public class HibernateService {
             }
 
             tx.commit();
+
+        } catch (Exception e) {
+
+            if (tx.isActive()) {
+                tx.rollback();
+            }
+
+            throw e;
+        }
+    }
+
+    // H9 visitasCaras
+    public List<Visita> visitasCaras(BigDecimal importeMinimo) {
+
+        Session session = sessionFactory.getCurrentSession();
+
+        Transaction tx = session.beginTransaction();
+
+        try {
+
+            String hql = """
+                SELECT v
+                FROM Visita v
+                JOIN FETCH v.mascota
+                WHERE v.importe > :minimo
+                ORDER BY v.importe DESC
+                """;
+
+            List<Visita> visitas = session
+                    .createQuery(hql, Visita.class)
+                    .setParameter("minimo", importeMinimo)
+                    .getResultList();
+
+            tx.commit();
+
+            return visitas;
 
         } catch (Exception e) {
 
