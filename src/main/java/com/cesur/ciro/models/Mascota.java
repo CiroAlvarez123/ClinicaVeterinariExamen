@@ -51,4 +51,10 @@ public class Mascota implements Serializable {
         visitas.add(visita);
         visita.setMascota(this);
     }
+
+    public void removeVisita(Visita visita) {
+
+        visitas.remove(visita);
+        visita.setMascota(null);
+    }
 }

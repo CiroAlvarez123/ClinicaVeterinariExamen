@@ -219,9 +219,88 @@ public class Main {
             System.out.println("Mascota no encontrada");
         }
 
+
+        // H8 moverVisita
+
+        System.out.println("H8: Mover visita");
+
+        // Obtener ID de la visita creada en H6
+
+        int visitaId = visita1.getId();
+
+        // Obtener ID de la mascota original
+
+        int origenId = mascotaNueva.getId();
+
+        // Mascota de destino
+
+        int destinoId = 1;
+
+        // Mostrar datos antes del traslado
+
+        System.out.println("Visita ID: " + visitaId);
+
+        System.out.println("Mascota origen ID: " + origenId);
+
+        System.out.println("Mascota destino ID: " + destinoId);
+
+        // Mover la visita
+
+        hibernateService.moverVisita(visitaId, destinoId);
+
+        // Recuperar las dos mascotas actualizadas
+
+        Mascota origenActualizado =
+                hibernateService.buscarFichaCompleta(origenId);
+
+        Mascota destinoActualizado =
+                hibernateService.buscarFichaCompleta(destinoId);
+
+        // Comprobar mascota original
+
+        System.out.println(
+                "Mascota origen: "
+                        + origenActualizado.getNombre()
+        );
+
+        System.out.println(
+                "Visitas restantes: "
+                        + origenActualizado.getVisitas().size()
+        );
+
+        for (Visita v : origenActualizado.getVisitas()) {
+
+            System.out.println(
+                    v.getId()
+                            + " - " + v.getFecha()
+                            + " - " + v.getMotivo()
+                            + " - " + v.getImporte()
+            );
+        }
+
+        // Comprobar mascota de destino
+
+        System.out.println(
+                "Mascota destino: "
+                        + destinoActualizado.getNombre()
+        );
+
+        System.out.println(
+                "Numero de visitas: "
+                        + destinoActualizado.getVisitas().size()
+        );
+
+        for (Visita v : destinoActualizado.getVisitas()) {
+
+            System.out.println(
+                    v.getId()
+                            + " - " + v.getFecha()
+                            + " - " + v.getMotivo()
+                            + " - " + v.getImporte()
+            );
+        }
+
         hibernateService.cerrar();
-
-
 
 
 

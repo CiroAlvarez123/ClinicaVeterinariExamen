@@ -5,6 +5,7 @@ import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
 import org.hibernate.cfg.Configuration;
+import com.cesur.ciro.models.Visita;
 import java.util.List;
 
 public class HibernateService {
@@ -71,6 +72,57 @@ public class HibernateService {
             tx.commit();
 
             return mascota;
+
+        } catch (Exception e) {
+
+            if (tx.isActive()) {
+                tx.rollback();
+            }
+
+            throw e;
+        }
+    }
+
+    // H8 moverVisita
+    public void moverVisita(int visitaId, int mascotaDestinoId) {
+
+        Session session = sessionFactory.getCurrentSession();
+
+        Transaction tx = session.beginTransaction();
+
+        try {
+
+            Visita visita = session.find(
+                    Visita.class, visitaId
+            );
+
+            if (visita == null) {
+                throw new IllegalArgumentException(
+                        "La visita no existe"
+                );
+            }
+
+            Mascota mascotaDestino = session.find(
+                    Mascota.class, mascotaDestinoId
+            );
+
+            if (mascotaDestino == null) {
+                throw new IllegalArgumentException(
+                        "La mascota de destino no existe"
+                );
+            }
+
+            Mascota mascotaOrigen = visita.getMascota();
+
+            if (!mascotaOrigen.getId().equals(
+                    mascotaDestino.getId())) {
+
+                mascotaOrigen.removeVisita(visita);
+
+                mascotaDestino.addVisita(visita);
+            }
+
+            tx.commit();
 
         } catch (Exception e) {
 
