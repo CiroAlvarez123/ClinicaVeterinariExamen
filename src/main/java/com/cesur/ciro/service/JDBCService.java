@@ -10,9 +10,8 @@ import java.sql.Types;
 import java.util.List;
 import com.cesur.ciro.data.VisitaDAO;
 import java.math.BigDecimal;
-import java.sql.Date;
-import java.sql.PreparedStatement;
-import java.sql.ResultSet;
+import com.cesur.ciro.data.FacturaDAO;
+import java.util.Map;
 
 public class JDBCService {
 
@@ -102,6 +101,7 @@ public class JDBCService {
         return insertadas;
     }
 
+
     // H4 registrarVisita
     public void registrarVisita(
             int mascotaId,
@@ -162,6 +162,19 @@ public class JDBCService {
 
                 throw e;
             }
+        }
+
+    }
+
+    // H5 facturacionPorMascota
+    public Map<Integer, BigDecimal> facturacionPorMascota()
+            throws SQLException {
+
+        FacturaDAO facturaDAO = new FacturaDAO();
+
+        try (Connection con = conectar()) {
+
+            return facturaDAO.facturacionPorMascota(con);
         }
     }
 

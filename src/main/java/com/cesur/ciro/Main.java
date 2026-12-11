@@ -6,6 +6,7 @@ import java.math.BigDecimal;
 import java.io.IOException;
 import java.sql.SQLException;
 import java.util.List;
+import java.util.Map;
 
 public class Main {
 
@@ -80,5 +81,22 @@ public class Main {
         System.out.println(
                 "H4: Visita registrada correctamente"
         );
+
+
+        // H5 facturacionPorMascota
+
+        Map<Integer, BigDecimal> facturacion =
+                jdbcService.facturacionPorMascota();
+
+        System.out.println("H5: Facturacion por mascota");
+
+        for (var entrada : facturacion.entrySet()) {
+
+            System.out.println(
+                    "Mascota ID: " + entrada.getKey()
+                            + " - Total: " + entrada.getValue()
+                            + " euros"
+            );
+        }
     }
 }
