@@ -108,7 +108,6 @@ public class Main {
         HibernateService hibernateService =
                 new HibernateService();
 
-// Crear una mascota nueva
 
         Mascota mascotaNueva = new Mascota();
 
@@ -126,7 +125,7 @@ public class Main {
                 LocalDate.parse("2026-12-11")
         );
 
-// Crear primera visita
+
 
         Visita visita1 = new Visita();
 
@@ -137,7 +136,7 @@ public class Main {
         visita1.setMotivo("Vacunacion");
         visita1.setImporte(new BigDecimal("45.00"));
 
-// Crear segunda visita
+
 
         Visita visita2 = new Visita();
 
@@ -148,12 +147,12 @@ public class Main {
         visita2.setMotivo("Revision");
         visita2.setImporte(new BigDecimal("30.00"));
 
-// Relacionar las visitas con la mascota
+
 
         mascotaNueva.addVisita(visita1);
         mascotaNueva.addVisita(visita2);
 
-// Guardar mascota y visitas
+
 
         hibernateService.guardarMascotaConVisitas(
                 mascotaNueva
@@ -224,19 +223,14 @@ public class Main {
 
         System.out.println("H8: Mover visita");
 
-        // Obtener ID de la visita creada en H6
 
         int visitaId = visita1.getId();
 
-        // Obtener ID de la mascota original
 
         int origenId = mascotaNueva.getId();
 
-        // Mascota de destino
-
         int destinoId = 1;
 
-        // Mostrar datos antes del traslado
 
         System.out.println("Visita ID: " + visitaId);
 
@@ -244,11 +238,9 @@ public class Main {
 
         System.out.println("Mascota destino ID: " + destinoId);
 
-        // Mover la visita
 
         hibernateService.moverVisita(visitaId, destinoId);
 
-        // Recuperar las dos mascotas actualizadas
 
         Mascota origenActualizado =
                 hibernateService.buscarFichaCompleta(origenId);
@@ -256,7 +248,6 @@ public class Main {
         Mascota destinoActualizado =
                 hibernateService.buscarFichaCompleta(destinoId);
 
-        // Comprobar mascota original
 
         System.out.println(
                 "Mascota origen: "
@@ -278,7 +269,6 @@ public class Main {
             );
         }
 
-        // Comprobar mascota de destino
 
         System.out.println(
                 "Mascota destino: "
@@ -299,6 +289,7 @@ public class Main {
                             + " - " + v.getImporte()
             );
         }
+
 
         // H9 visitasCaras
         System.out.println("H9: Visitas superiores a 30 euros");
