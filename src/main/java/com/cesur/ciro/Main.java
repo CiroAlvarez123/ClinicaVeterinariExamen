@@ -16,7 +16,7 @@ public class Main {
 
 
 
-
+        //H1 leer Mascsotas
         List<FicheroService.MascotaJson> mascotas =
                 ficherosService.leerMascotas(
                         "src/main/resources/mascotas.json"
@@ -31,5 +31,16 @@ public class Main {
         System.out.println(
                 "Total mascotas: " + mascotas.size()
         );
+
+
+        // H2 generarAgenda
+
+        ficherosService.generarAgenda(
+                mascotas,
+                "2026-05-18",
+                "agenda.txt"
+        );
+
+        System.out.println("H2: Agenda generada");
     }
 }
