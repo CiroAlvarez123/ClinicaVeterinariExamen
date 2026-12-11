@@ -35,11 +35,11 @@ public class FacturaDAO {
                 BigDecimal total =
                         rs.getBigDecimal("total");
 
-                if (total == null) { //mascotas que no tienen visitas devuelven null pero queremos que devcuelva 0
+                if (total == null) {
                     total = BigDecimal.ZERO;
                 }
 
-                facturacion.put(id, total);//guardar
+                facturacion.put(id, total);
             }
         }
 

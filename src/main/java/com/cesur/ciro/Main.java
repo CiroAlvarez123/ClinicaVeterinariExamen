@@ -1,10 +1,14 @@
 package com.cesur.ciro;
 
+import com.cesur.ciro.models.Mascota;
+import com.cesur.ciro.models.Visita;
 import com.cesur.ciro.service.FicheroService;
+import com.cesur.ciro.service.HibernateService;
 import com.cesur.ciro.service.JDBCService;
 import java.math.BigDecimal;
 import java.io.IOException;
 import java.sql.SQLException;
+import java.time.LocalDate;
 import java.util.List;
 import java.util.Map;
 
@@ -98,5 +102,73 @@ public class Main {
                             + " euros"
             );
         }
+
+        // H6 guardarMascotaConVisitas
+
+        HibernateService hibernateService =
+                new HibernateService();
+
+// Crear una mascota nueva
+
+        Mascota mascotaNueva = new Mascota();
+
+        mascotaNueva.setNombre("Rocky");
+        mascotaNueva.setEspecie("Perro");
+
+        mascotaNueva.setFechaNacimiento(
+                LocalDate.parse("2022-03-15")
+        );
+
+        mascotaNueva.setNombreDueno("Pedro Garcia");
+        mascotaNueva.setTelefonoDueno("666123456");
+
+        mascotaNueva.setUltimaVisita(
+                LocalDate.parse("2026-12-11")
+        );
+
+// Crear primera visita
+
+        Visita visita1 = new Visita();
+
+        visita1.setFecha(
+                LocalDate.parse("2026-11-15")
+        );
+
+        visita1.setMotivo("Vacunacion");
+        visita1.setImporte(new BigDecimal("45.00"));
+
+// Crear segunda visita
+
+        Visita visita2 = new Visita();
+
+        visita2.setFecha(
+                LocalDate.parse("2026-12-11")
+        );
+
+        visita2.setMotivo("Revision");
+        visita2.setImporte(new BigDecimal("30.00"));
+
+// Relacionar las visitas con la mascota
+
+        mascotaNueva.addVisita(visita1);
+        mascotaNueva.addVisita(visita2);
+
+// Guardar mascota y visitas
+
+        hibernateService.guardarMascotaConVisitas(
+                mascotaNueva
+        );
+
+        System.out.println(
+                "H6: Mascota guardada con ID: "
+                        + mascotaNueva.getId()
+        );
+
+        System.out.println(
+                "H6: Visitas guardadas: "
+                        + mascotaNueva.getVisitas().size()
+        );
+
+        hibernateService.cerrar();
     }
 }
