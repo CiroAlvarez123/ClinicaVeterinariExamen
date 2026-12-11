@@ -1,14 +1,16 @@
 package com.cesur.ciro;
 
 import com.cesur.ciro.service.FicheroService;
+import com.cesur.ciro.service.JDBCService;
 
 import java.io.IOException;
+import java.sql.SQLException;
 import java.util.List;
 
 public class Main {
 
     public static void main(String[] args)
-            throws IOException {
+            throws IOException, SQLException {
 
         FicheroService ficherosService =
                 new FicheroService();
@@ -42,5 +44,28 @@ public class Main {
         );
 
         System.out.println("H2: Agenda generada");
+
+
+
+        // H3 importarMascotas
+        JDBCService jdbcService = new JDBCService(
+                "jdbc:mysql://localhost:3307/veterinaria",
+                "user",
+                "pwd"
+        );
+
+        int primeraImportacion =
+                jdbcService.importarMascotas(mascotas);
+
+        System.out.println(
+                "H3 Primera importacion: " + primeraImportacion
+        );
+
+        int segundaImportacion =
+                jdbcService.importarMascotas(mascotas);
+
+        System.out.println(
+                "H3 Segunda importacion: " + segundaImportacion
+        );
     }
 }
