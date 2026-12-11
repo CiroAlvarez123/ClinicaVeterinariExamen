@@ -169,6 +169,62 @@ public class Main {
                         + mascotaNueva.getVisitas().size()
         );
 
+        // H7 buscarFichaCompleta
+
+        System.out.println("H7: Ficha completa de mascota");
+
+        Mascota ficha = hibernateService.buscarFichaCompleta(
+                mascotaNueva.getId()
+        );
+
+        if (ficha != null) {
+
+            System.out.println("ID: " + ficha.getId());
+
+            System.out.println("Nombre: " + ficha.getNombre());
+
+            System.out.println("Especie: " + ficha.getEspecie());
+
+            System.out.println(
+                    "Fecha nacimiento: "
+                            + ficha.getFechaNacimiento()
+            );
+
+            System.out.println(
+                    "Dueno: " + ficha.getNombreDueno()
+            );
+
+            System.out.println(
+                    "Telefono: " + ficha.getTelefonoDueno()
+            );
+
+            System.out.println(
+                    "Ultima visita: " + ficha.getUltimaVisita()
+            );
+
+            System.out.println("Visitas:");
+
+            for (Visita visita : ficha.getVisitas()) {
+
+                System.out.println(
+                        visita.getFecha()
+                                + " - " + visita.getMotivo()
+                                + " - " + visita.getImporte()
+                                + " euros"
+                );
+            }
+
+        } else {
+
+            System.out.println("Mascota no encontrada");
+        }
+
+        hibernateService.cerrar();
+
+
+
+
+
         hibernateService.cerrar();
     }
 }
